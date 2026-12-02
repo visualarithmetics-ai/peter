@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ноктюрны Шопена — Полное собрание</title>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --surface: #151a23;
+            --surface-hover: #1e2530;
+            --gold: #d4af37;
+            --gold-dim: #a68a2a;
+            --text: #e8e6e3;
+            --text-muted: #9a9a9a;
+            --border: #2a303c;
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, #0b0e14 0%, #151a23 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        /* Intro block */
+        .intro {
+            background: var(--surface);
+            border-left: 4px solid var(--gold);
+            padding: 24px 28px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .intro strong { color: var(--gold); font-weight: 600; }
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+            margin-bottom: 50px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        thead {
+            background: #1a212d;
+        }
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: var(--surface-hover); }
+        .opus { color: var(--gold-dim); font-family: monospace; font-size: 0.85rem; }
+        .tonality { color: var(--text-muted); font-style: italic; }
+        /* Cards */
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--gold);
+            font-weight: 400;
+            margin-bottom: 28px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .cards {
+            display: grid;
+            gap: 16px;
+        }
+        details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        details:hover { border-color: var(--gold-dim); }
+        details[open] { border-color: var(--gold-dim); }
+        summary {
+            padding: 18px 22px;
+            cursor: pointer;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 12px;
+            list-style: none;
+            user-select: none;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::before {
+            content: "▸";
+            color: var(--gold);
+            font-size: 0.9rem;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .card-num {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-family: monospace;
+            min-width: 42px;
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            flex: 1 1 auto;
+        }
+        .card-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: monospace;
+            white-space: nowrap;
+        }
+        .card-body {
+            padding: 0 22px 22px 22px;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-size: 0.95rem;
+            color: #c8c8c8;
+            line-height: 1.7;
+        }
+        .tag {
+            display: inline-block;
+            background: #1e2530;
+            border: 1px solid #2a303c;
+            color: var(--gold-dim);
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-right: 6px;
+            margin-bottom: 8px;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        @media (max-width: 600px) {
+            summary { flex-direction: column; align-items: flex-start; gap: 4px; }
+            .card-meta { white-space: normal; }
+            .card-body { padding: 0 16px 18px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ноктюрны Шопена</h1>
+    <p class="subtitle">21 жемчужина романтической фортепианной миниатюры — от юношеских опытов до поздних шедевров</p>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <strong>Ноктюрн</strong> — это лирическая пьеса, обычно для фортепиано, передающая ночные настроения: созерцание, мечтательность, тихую печаль или драматические вспышки. Шопен написал 21 ноктюрн между 1827 и 1846 годами. Он не изобрёл жанр (это сделал ирландец Джон Филд), но поднял его на небывалую художественную высоту, превратив левую руку в полноправный выразительный голос, а мелодию — в бесконечно льющееся «бельканто».
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Опус</th>
+                    <th>Тональность</th>
+                    <th>Годы</th>
+                    <th>Публикация</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td class="opus">Op. 9 № 1</td><td class="tonality">си-бемоль минор</td><td>1830–1832</td><td>1833</td></tr>
+                <tr><td>2</td><td class="opus">Op. 9 № 2</td><td class="tonality">ми-бемоль мажор</td><td>1830–1832</td><td>1833</td></tr>
+                <tr><td>3</td><td class="opus">Op. 9 № 3</td><td class="tonality">си мажор</td><td>1830–1831</td><td>1833</td></tr>
+                <tr><td>4</td><td class="opus">Op. 15 № 1</td><td class="tonality">фа мажор</td><td>1830–1832</td><td>1833</td></tr>
+                <tr><td>5</td><td class="opus">Op. 15 № 2</td><td class="tonality">фа-диез мажор</td><td>1830–1833</td><td>1833</td></tr>
+                <tr><td>6</td><td class="opus">Op. 15 № 3</td><td class="tonality">соль минор</td><td>1833</td><td>1833</td></tr>
+                <tr><td>7</td><td class="opus">Op. 27 № 1</td><td class="tonality">до-диез минор</td><td>1836</td><td>1837</td></tr>
+                <tr><td>8</td><td class="opus">Op. 27 № 2</td><td class="tonality">ре-бемоль мажор</td><td>1836</td><td>1837</td></tr>
+                <tr><td>9</td><td class="opus">Op. 32 № 1</td><td class="tonality">си мажор</td><td>1837</td><td>1837</td></tr>
+                <tr><td>10</td><td class="opus">Op. 32 № 2</td><td class="tonality">ля-бемоль мажор</td><td>1837</td><td>1837</td></tr>
+                <tr><td>11</td><td class="opus">Op. 37 № 1</td><td class="tonality">соль минор</td><td>1838</td><td>1840</td></tr>
+                <tr><td>12</td><td class="opus">Op. 37 № 2</td><td class="tonality">соль мажор</td><td>1839</td><td>1840</td></tr>
+                <tr><td>13</td><td class="opus">Op. 48 № 1</td><td class="tonality">до минор</td><td>1841</td><td>1842</td></tr>
+                <tr><td>14</td><td class="opus">Op. 48 № 2</td><td class="tonality">фа-диез минор</td><td>1841</td><td>1842</td></tr>
+                <tr><td>15</td><td class="opus">Op. 55 № 1</td><td class="tonality">фа минор</td><td>1843</td><td>1844</td></tr>
+                <tr><td>16</td><td class="opus">Op. 55 № 2</td><td class="tonality">ми-бемоль мажор</td><td>1843</td><td>1844</td></tr>
+                <tr><td>17</td><td class="opus">Op. 62 № 1</td><td class="tonality">си мажор</td><td>1846</td><td>1846</td></tr>
+                <tr><td>18</td><td class="opus">Op. 62 № 2</td><td class="tonality">ми мажор</td><td>1846</td><td>1846</td></tr>
+                <tr><td>19</td><td class="opus">Op. 72 № 1</td><td class="tonality">ми минор</td><td>1827–1829</td><td>1855 (посм.)</td></tr>
+                <tr><td>20</td><td class="opus">Op. posth.</td><td class="tonality">до-диез минор</td><td>1830</td><td>1870 (посм.)</td></tr>
+                <tr><td>21</td><td class="opus">Op. posth.</td><td class="tonality">до минор</td><td>1837</td><td>1938 (посм.)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- CARDS -->
+    <h2 class="section-title">Подробные описания</h2>
+    <div class="cards">
+
+        <details>
+            <summary>
+                <span class="card-num">№ 19</span>
+                <span class="card-title">Op. 72 № 1, ми минор</span>
+                <span class="card-meta">1827 · посмертно</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Первый ноктюрн</span>
+                Несмотря на поздний опусный номер, это самый ранний ноктюрн Шопена, написанный ещё в Варшаве. Меланхоличная главная тема сменяется мирным мажорным эпизодом. Простая и мелодичная пьеса, в которой уже угадываются будущие черты стиля композитора.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 20</span>
+                <span class="card-title">Op. posth., до-диез минор</span>
+                <span class="card-meta">1830 · посмертно</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Lento con gran espressione</span>
+                <span class="tag">Посвящён сестре</span>
+                Знаменитый ноктюрн, посвящённый сестре Луизе. Считается этюдом ко Второму фортепианному концерту и песне «Życzenie». В музыке слышны отголоски этих произведений, а также внезапно «пробивается» миниатюрная мазурка.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 1</span>
+                <span class="card-title">Op. 9 № 1, си-бемоль минор</span>
+                <span class="card-meta">1830–1832</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Мечтательность</span>
+                Открывает первый опубликованный опус ноктюрнов. Широкие арпеджио левой руки поддерживают лиричную, «вздыхающую» мелодию. Средняя часть приносит взволнованность, но в конце возвращается ностальгическое спокойствие с просветлённой пикардийской терцией.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 2</span>
+                <span class="card-title">Op. 9 № 2, ми-бемоль мажор</span>
+                <span class="card-meta">1830–1832</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Самый известный</span>
+                <span class="tag">Бельканто</span>
+                Бесспорно, самый знаменитый ноктюрн в мире. Его мелодия, напоминающая оперную арию, повторяется трижды, каждый раз с новыми изысканными украшениями. Шопен считал, что исполнение этого ноктюрна требует не столько техники, сколько тонкого чувства стиля и рубато.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 3</span>
+                <span class="card-title">Op. 9 № 3, си мажор</span>
+                <span class="card-meta">1830–1831</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Драматический контраст</span>
+                Наименее известный из трёх ранних ноктюрнов, но полный обаяния. Грациозная и «кокетливая» главная тема контрастирует со страстным, почти оперным драматическим интермеццо в середине.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 4</span>
+                <span class="card-title">Op. 15 № 1, фа мажор</span>
+                <span class="card-meta">1830–1832</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Буря и покой</span>
+                Начинается как безмятежная пастораль, но внезапно врывается буря (con fuoco) в средней части, после чего вновь воцаряется просветлённый покой. Один из самых эмоционально контрастных ноктюрнов.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 5</span>
+                <span class="card-title">Op. 15 № 2, фа-диез мажор</span>
+                <span class="card-meta">1830–1833</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Небесная мелодия</span>
+                Один из самых любимых и часто исполняемых ноктюрнов. Его главная тема, по словам современников, «трогает, как благословение». Средняя часть (doppio movimento) приносит беспокойство, но солнечное настроение возвращается.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 6</span>
+                <span class="card-title">Op. 15 № 3, соль минор</span>
+                <span class="card-meta">1833</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Гамлет</span>
+                <span class="tag">Хорал</span>
+                Странный и завораживающий ноктюрн. На рукописи Шопен сначала написал «После представления „Гамлета“», но затем вычеркнул. Завершается простым хоралом (religioso), который приносит утешение и смирение.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 7</span>
+                <span class="card-title">Op. 27 № 1, до-диез минор</span>
+                <span class="card-meta">1836</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Одиночество</span>
+                Сумрачный и одинокий ноктюрн. Левая рука создаёт мрачный, почти зловещий фон, на котором разворачивается скорбная мелодия. Считается одним из самых «ночных» по духу.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 8</span>
+                <span class="card-title">Op. 27 № 2, ре-бемоль мажор</span>
+                <span class="card-meta">1836</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Дуэт душ</span>
+                <span class="tag">Жемчужина</span>
+                Сладостный, изысканно орнаментированный ноктюрн, который часто называют «песней двух душ». Мелодия звучит трижды с нарастающей динамикой, а заключительные такты — словно вздохи, улетающие в небеса.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 9</span>
+                <span class="card-title">Op. 32 № 1, си мажор</span>
+                <span class="card-meta">1837</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Внезапная драма</span>
+                Тихие часы одиночества и грёз внезапно прерываются драматической кодой — словно «удар судьбы» или стук в дверь. Один из самых неожиданных по развитию ноктюрнов.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 10</span>
+                <span class="card-title">Op. 32 № 2, ля-бемоль мажор</span>
+                <span class="card-meta">1837</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Ночная магия</span>
+                Тихий, текучий и таинственный ноктюрн. Его мелодия знакома многим балетоманам: она открывает «Сильфиды» на музыку Шопена.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 11</span>
+                <span class="card-title">Op. 37 № 1, соль минор</span>
+                <span class="card-meta">1838</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Скорбь</span>
+                Написан, вероятно, на Майорке. Скорбная мелодия поддерживается «вздыхающими» аккордами в левой руке. Средняя часть (хорал) звучит как тихая молитва, но в конце возвращается печаль.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 12</span>
+                <span class="card-title">Op. 37 № 2, соль мажор</span>
+                <span class="card-meta">1839</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Баркарола</span>
+                Светлый, чувственный ноктюрн, напоминающий баркаролу. Возможно, навеян морским путешествием на Майорку. Плавное покачивание аккомпанемента создаёт ощущение покоя и неги.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 13</span>
+                <span class="card-title">Op. 48 № 1, до минор</span>
+                <span class="card-meta">1841</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Драматический шедевр</span>
+                <span class="tag">Самый грандиозный</span>
+                Самый крупный и драматичный ноктюрн Шопена, «миниатюрная музыкальная драма». Величественная главная тема сменяется средней частью — хоралом в до мажоре, который звучит как торжественный марш. Один из величайших ноктюрнов в истории.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 14</span>
+                <span class="card-title">Op. 48 № 2, фа-диез минор</span>
+                <span class="card-meta">1841</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Элегия</span>
+                <span class="tag">Речитатив</span>
+                Мягкая, «слёзная» элегия. По указанию Шопена, средняя часть должна исполняться как речитатив: «тиран приказывает (первые два аккорда), а другой просит пощады».
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 15</span>
+                <span class="card-title">Op. 55 № 1, фа минор</span>
+                <span class="card-meta">1843</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Импровизация</span>
+                Один из самых популярных ноктюрнов. По форме близок к импровизации: красивая гармония следует за гармонией, не подчиняясь строгим правилам. Полон тонких harmonic деталей и меланхолического очарования.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 16</span>
+                <span class="card-title">Op. 55 № 2, ми-бемоль мажор</span>
+                <span class="card-meta">1843</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Записанная импровизация</span>
+                Текучая полифоническая ткань, необычная структура. Музыка соткана из переплетающихся голосов, создавая ощущение свободного, почти импровизационного высказывания.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 17</span>
+                <span class="card-title">Op. 62 № 1, си мажор</span>
+                <span class="card-meta">1846</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Тубероза</span>
+                <span class="tag">Поздний стиль</span>
+                Назван «Ноктюрном туберозы» за густой, пряный аромат гармонии. Очень многоголосный и орнаментированный, с плотной фактурой. Один из самых сложных и изысканных поздних ноктюрнов.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 18</span>
+                <span class="card-title">Op. 62 № 2, ми мажор</span>
+                <span class="card-meta">1846</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Последний опубликованный</span>
+                <span class="tag">Личный</span>
+                Последний ноктюрн, изданный при жизни. Многие считают его самым личным и трогательным. Неожиданные модуляции и щемящая кода словно говорят о прощании.
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <span class="card-num">№ 21</span>
+                <span class="card-title">Op. posth., до минор</span>
+                <span class="card-meta">1837 · посмертно</span>
+            </summary>
+            <div class="card-body">
+                <span class="tag">Забытый</span>
+                Долгое время не считался ноктюрном и был опубликован лишь в 1938 году. Сейчас включён во все полные издания и записи, но по характеру несколько отличается от остальных.
+            </div>
+        </details>
+
+    </div>
+
+</div>
+
+<footer>
+    Составлено по материалам Википедии, буклетов Naxos и музыковедческих анализов. · Для образовательных целей.
+</footer>
+
+</body>
+</html>
